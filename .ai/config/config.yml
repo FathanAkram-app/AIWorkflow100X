@@ -1,0 +1,48 @@
+# .ai/config/config.yml — Per-project behavior switches
+# Edit these per project. Defaults mirror .ai/preferences.md.
+# Precedence: context/coding-style.md > config.yml > preferences.md (defaults).
+
+version: 1.0.0
+
+response:
+  style: standard          # terse | standard | detailed
+  show_assumptions: true   # state assumptions explicitly before acting
+
+code:
+  completeness: production # scaffold | production
+  refactor_scope: minimal  # minimal | moderate | aggressive
+  match_project_conventions: true
+
+dependencies:
+  policy: conservative     # conservative | balanced | open
+  require_justification: true
+
+docs:
+  level: standard          # minimal | standard | thorough
+  adr_for_significant_decisions: true
+  diagrams: when-nontrivial # never | when-nontrivial | always
+
+testing:
+  requirement: logic-and-fixes  # none | logic-and-fixes | strict-tdd
+  regression_test_on_bugfix: true
+
+review:
+  strictness: strict       # relaxed | standard | strict
+  block_on: [correctness, security]
+
+questions:
+  threshold: high          # low | medium | high  (high = ask rarely)
+  always_ask_before: [migration, public-api-change, deletion, force-push, secrets]
+
+architecture:
+  style: as-detected       # as-detected | monolith | modular-monolith | microservices | serverless
+
+# Which plugins to load for THIS project (must exist under .ai/plugins/).
+plugins:
+  active: []               # e.g. [nextjs, react, postgres, docker]
+
+memory:
+  auto_record: true        # append durable lessons after non-trivial work
+
+graphify:
+  diagram_before_build: true
