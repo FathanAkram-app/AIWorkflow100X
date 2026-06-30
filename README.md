@@ -1,4 +1,4 @@
-# AIWorkflow100X — An Open-Source AI Operating System for Claude Code
+# AI OS — An Open-Source AI Operating System for Claude Code
 
 > A portable, language-agnostic AI engineering workflow for Claude Code. Copy the
 > [`.ai/`](./.ai/) folder into any project and Claude immediately understands a
