@@ -56,11 +56,13 @@ workflows:
   security: workflows/security-review.md
   performance: workflows/performance.md
   release: workflows/release.md
+  ui_ux: workflows/ui-ux-design.md
 
 agents:
   - architect
   - planner
   - developer
+  - designer
   - reviewer
   - debugger
   - qa
@@ -70,4 +72,14 @@ agents:
   - database
   - documenter
   - release-manager
+
+tooling:
+  init_cli: cli/init.js   # `node .ai/cli/init.js` — fills the project-layer TBDs from a stack pick
+  stack_recipes: cli/stacks.json
+
+skills:                  # external capabilities the workflow taps into
+  ui-ux-pro-max:
+    use_for: UI/UX design, visual/interaction decisions, UI quality review
+    invoked_by: [agents/designer, workflows/ui-ux-design.md]
+    trigger: task changes how a feature looks, feels, moves, or is interacted with
 ```

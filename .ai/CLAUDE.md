@@ -36,6 +36,11 @@ into the core workflow. Technology specifics belong in `.ai/plugins/`.
 When you start in a new repo, the **only** things you fill in are `context/`,
 the enabled `plugins/`, and `config/`. Everything else just works.
 
+> **Initialize the project layer fast:** run `node .ai/cli/init.js`. Pick a stack
+> (e.g. Flutter) — it auto-fills the recommended stack, tooling commands, libraries,
+> and plugins into the `TBD` slots, and you can override any field. See
+> [`cli/README.md`](./cli/README.md).
+
 ---
 
 ## 3. AI Loading Order (read in this order)
@@ -153,7 +158,22 @@ Multiple may apply (e.g. Next.js + Postgres + Docker). Load all that match.
 
 ---
 
-## 11. Map of This Repository
+## 11. External Skills
+
+Beyond plugins, the workflow taps **skills** — installed Claude Code capabilities
+that supply specialized intelligence. Unlike plugins (which are stack-specific and
+loaded by detection), skills are always available and invoked by task type.
+
+| Skill | Invoke for | Wired into |
+|-------|-----------|------------|
+| `ui-ux-pro-max` | Any task that changes how a feature looks, feels, moves, or is interacted with | `agents/designer`, `workflows/ui-ux-design.md`, `rules/frontend.md` |
+
+When a task is visual/interaction work, **invoke `ui-ux-pro-max`** rather than
+designing from memory. See `workflows/ui-ux-design.md` for the procedure.
+
+---
+
+## 12. Map of This Repository
 
 ```
 .ai/
@@ -171,6 +191,7 @@ Multiple may apply (e.g. Next.js + Postgres + Docker). Load all that match.
 ├── graphify/          ← diagram-before-build specifications
 ├── templates/         ← document & code-artifact templates
 ├── config/            ← tunable behavior switches
+├── cli/               ← project initializer (`node .ai/cli/init.js`)
 └── docs/              ← loading order, diagrams, example usage
 ```
 

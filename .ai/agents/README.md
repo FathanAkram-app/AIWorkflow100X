@@ -11,6 +11,7 @@
 | [architect](./architect.md) | System design, boundaries, trade-offs |
 | [planner](./planner.md) | Breaking work into ordered, verifiable steps |
 | [developer](./developer.md) | Implementing the plan as production code |
+| [designer](./designer.md) | UI/UX design & review via the `ui-ux-pro-max` skill |
 | [reviewer](./reviewer.md) | Critiquing diffs for correctness & clarity |
 | [debugger](./debugger.md) | Root-causing failures methodically |
 | [qa](./qa.md) | Test strategy, coverage, edge cases |

@@ -13,6 +13,7 @@ needs.
 | Prompt | Runs |
 |--------|------|
 | [create-feature](./create-feature.md) | feature-development workflow |
+| [design-ui](./design-ui.md) | ui-ux-design workflow (ui-ux-pro-max skill) |
 | [review-code](./review-code.md) | code-review workflow |
 | [fix-bug](./fix-bug.md) | bug-fixing workflow |
 | [generate-tests](./generate-tests.md) | qa agent |

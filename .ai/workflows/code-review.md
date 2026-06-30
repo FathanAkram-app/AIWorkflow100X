@@ -15,6 +15,8 @@ Evaluate a change for correctness, security, clarity, and convention fit.
 2. **Correctness pass.** Logic, edge cases, error handling, concurrency.
 3. **Security pass.** Input validation, authz, secrets, injection. → `agents/security`
 4. **Design/clarity pass.** Naming, structure, duplication, convention fit.
+   - **If the diff touches UI:** run the `ui-ux-pro-max` skill's guideline check
+     (accessibility, touch, states, tokens, motion). → `agents/designer`
 5. **Test pass.** Are behaviors (incl. unhappy paths) actually tested? → `agents/qa`
 6. **Rank findings** blocking → important → nit; give file:line + concrete fix.
 7. **Verdict:** approve / approve-with-nits / request-changes.

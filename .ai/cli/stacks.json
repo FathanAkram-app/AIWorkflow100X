@@ -1,0 +1,249 @@
+{
+  "_meta": {
+    "comment": "Recommendation knowledge base for `node .ai/cli/init.js`. Each recipe fills the TBD slots in the project layer. Values are RECOMMENDED defaults — the user can override any of them in the CLI review step. Versions are best-practice as of mid-2026; edit freely. Row keys must match the rows in context/stack.md exactly.",
+    "rowOrder": ["Language", "Framework", "Runtime", "Database", "Cache", "Messaging", "Build tool", "Package manager", "Test framework", "CI/CD", "Container / orchestration", "Hosting / cloud"]
+  },
+
+  "flutter": {
+    "label": "Flutter (Dart) — cross-platform mobile/desktop/web",
+    "detect": ["pubspec.yaml"],
+    "plugins": ["flutter"],
+    "rows": {
+      "Language":                  { "tech": "Dart", "version": "3.x" },
+      "Framework":                 { "tech": "Flutter", "version": "3.x", "plugin": "flutter" },
+      "Runtime":                   { "tech": "Dart VM (dev) / AOT native", "version": "—" },
+      "Database":                  { "tech": "SQLite via Drift (local)", "version": "latest" },
+      "Cache":                     { "tech": "shared_preferences", "version": "latest" },
+      "Messaging":                 { "tech": "—", "version": "—" },
+      "Build tool":                { "tech": "Flutter SDK", "version": "3.x" },
+      "Package manager":           { "tech": "pub", "version": "—" },
+      "Test framework":            { "tech": "flutter_test + integration_test", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "—", "version": "—" },
+      "Hosting / cloud":           { "tech": "App stores / Firebase Hosting (web)", "version": "—" }
+    },
+    "commands": {
+      "install": "flutter pub get",
+      "run": "flutter run",
+      "test": "flutter test",
+      "lint": "dart analyze && dart format .",
+      "build": "flutter build apk   # or: ios | web | windows",
+      "migrate": "dart run drift_dev   # codegen; runtime migrations via Drift"
+    },
+    "env": {
+      "os": "macOS / Windows / Linux (+ device or emulator)",
+      "services": "Android SDK / Xcode toolchain as targeted",
+      "envsource": ".env via flutter_dotenv or --dart-define"
+    },
+    "dependencies": [
+      { "package": "flutter_riverpod", "purpose": "State management / DI", "why": "Compile-safe, testable, no BuildContext coupling" },
+      { "package": "go_router", "purpose": "Declarative routing + deep links", "why": "Official, URL-based, web-friendly" },
+      { "package": "dio", "purpose": "HTTP client", "why": "Interceptors, retries, cancellation" },
+      { "package": "freezed + json_serializable", "purpose": "Immutable models / JSON", "why": "Eliminates boilerplate, exhaustive unions" },
+      { "package": "drift", "purpose": "Local SQLite persistence", "why": "Type-safe queries, reactive streams" }
+    ]
+  },
+
+  "nextjs": {
+    "label": "Next.js (App Router, TypeScript) — full-stack web",
+    "detect": ["next.config.js", "next.config.ts", "next.config.mjs"],
+    "detectPackageJson": ["next"],
+    "plugins": ["nextjs", "react", "postgres", "docker"],
+    "rows": {
+      "Language":                  { "tech": "TypeScript", "version": "5.x" },
+      "Framework":                 { "tech": "Next.js (App Router)", "version": "15", "plugin": "nextjs" },
+      "Runtime":                   { "tech": "Node.js", "version": "24 LTS" },
+      "Database":                  { "tech": "PostgreSQL", "version": "17", "plugin": "postgres" },
+      "Cache":                     { "tech": "Redis", "version": "7" },
+      "Messaging":                 { "tech": "—", "version": "—" },
+      "Build tool":                { "tech": "Next.js / Turbopack", "version": "—" },
+      "Package manager":           { "tech": "pnpm", "version": "9.x" },
+      "Test framework":            { "tech": "Vitest + Playwright", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "Docker", "version": "—", "plugin": "docker" },
+      "Hosting / cloud":           { "tech": "Vercel", "version": "—" }
+    },
+    "commands": {
+      "install": "pnpm install",
+      "run": "pnpm dev",
+      "test": "pnpm test",
+      "lint": "pnpm lint && pnpm format",
+      "build": "pnpm build",
+      "migrate": "pnpm drizzle-kit migrate"
+    },
+    "env": {
+      "os": "macOS / Linux / Windows (WSL recommended)",
+      "services": "PostgreSQL + Redis (via docker compose)",
+      "envsource": ".env.example → .env.local"
+    },
+    "dependencies": [
+      { "package": "drizzle-orm", "purpose": "Type-safe SQL / migrations", "why": "Light, SQL-first, edge-friendly" },
+      { "package": "zod", "purpose": "Runtime validation + types", "why": "Single source of truth for shapes" },
+      { "package": "@tanstack/react-query", "purpose": "Server-state caching", "why": "Dedup, cache, retries on the client" },
+      { "package": "tailwindcss", "purpose": "Styling system", "why": "Token-driven, consistent, fast" },
+      { "package": "shadcn/ui", "purpose": "Accessible component primitives", "why": "Owned code, a11y defaults (pairs with ui-ux-pro-max)" },
+      { "package": "next-auth (Auth.js)", "purpose": "Authentication", "why": "Provider-agnostic, session handling" }
+    ]
+  },
+
+  "react": {
+    "label": "React (Vite, TypeScript) — SPA frontend",
+    "detect": [],
+    "detectPackageJson": ["react"],
+    "plugins": ["react"],
+    "rows": {
+      "Language":                  { "tech": "TypeScript", "version": "5.x" },
+      "Framework":                 { "tech": "React", "version": "19", "plugin": "react" },
+      "Runtime":                   { "tech": "Browser (Node.js 24 for tooling)", "version": "—" },
+      "Database":                  { "tech": "— (consumes an API)", "version": "—" },
+      "Cache":                     { "tech": "TanStack Query cache", "version": "—" },
+      "Messaging":                 { "tech": "—", "version": "—" },
+      "Build tool":                { "tech": "Vite", "version": "6.x" },
+      "Package manager":           { "tech": "pnpm", "version": "9.x" },
+      "Test framework":            { "tech": "Vitest + Testing Library + Playwright", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "—", "version": "—" },
+      "Hosting / cloud":           { "tech": "Vercel / Netlify / static CDN", "version": "—" }
+    },
+    "commands": {
+      "install": "pnpm install",
+      "run": "pnpm dev",
+      "test": "pnpm test",
+      "lint": "pnpm lint && pnpm format",
+      "build": "pnpm build",
+      "migrate": "—"
+    },
+    "env": {
+      "os": "macOS / Linux / Windows",
+      "services": "Backend API endpoint",
+      "envsource": ".env.example → .env (VITE_ prefixed vars)"
+    },
+    "dependencies": [
+      { "package": "react-router", "purpose": "Routing", "why": "De-facto standard, nested routes" },
+      { "package": "@tanstack/react-query", "purpose": "Server-state", "why": "Caching, dedup, retries" },
+      { "package": "zustand", "purpose": "Client state", "why": "Minimal, no boilerplate" },
+      { "package": "zod", "purpose": "Validation + types", "why": "Shared shapes, form safety" },
+      { "package": "tailwindcss", "purpose": "Styling", "why": "Token-driven (pairs with ui-ux-pro-max)" }
+    ]
+  },
+
+  "nestjs": {
+    "label": "NestJS (TypeScript) — backend API",
+    "detect": [],
+    "detectPackageJson": ["@nestjs/core"],
+    "plugins": ["nestjs", "postgres", "docker"],
+    "rows": {
+      "Language":                  { "tech": "TypeScript", "version": "5.x" },
+      "Framework":                 { "tech": "NestJS", "version": "11", "plugin": "nestjs" },
+      "Runtime":                   { "tech": "Node.js", "version": "24 LTS" },
+      "Database":                  { "tech": "PostgreSQL", "version": "17", "plugin": "postgres" },
+      "Cache":                     { "tech": "Redis", "version": "7" },
+      "Messaging":                 { "tech": "— (RabbitMQ/Kafka if needed)", "version": "—" },
+      "Build tool":                { "tech": "Nest CLI / SWC", "version": "—" },
+      "Package manager":           { "tech": "pnpm", "version": "9.x" },
+      "Test framework":            { "tech": "Jest + Supertest", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "Docker", "version": "—", "plugin": "docker" },
+      "Hosting / cloud":           { "tech": "AWS ECS / Fly.io", "version": "—" }
+    },
+    "commands": {
+      "install": "pnpm install",
+      "run": "pnpm start:dev",
+      "test": "pnpm test && pnpm test:e2e",
+      "lint": "pnpm lint && pnpm format",
+      "build": "pnpm build",
+      "migrate": "pnpm prisma migrate deploy"
+    },
+    "env": {
+      "os": "macOS / Linux / Windows (WSL)",
+      "services": "PostgreSQL + Redis (via docker compose)",
+      "envsource": ".env.example → .env"
+    },
+    "dependencies": [
+      { "package": "@nestjs/config", "purpose": "Typed config/env", "why": "Validated, injectable config" },
+      { "package": "prisma", "purpose": "ORM + migrations", "why": "Type-safe, great DX, migration tooling" },
+      { "package": "class-validator + class-transformer", "purpose": "DTO validation", "why": "Declarative request validation" },
+      { "package": "@nestjs/swagger", "purpose": "OpenAPI docs", "why": "Generated from decorators" },
+      { "package": "@nestjs/passport + passport-jwt", "purpose": "Auth", "why": "Standard guard/strategy model" }
+    ]
+  },
+
+  "golang": {
+    "label": "Go — backend service / CLI",
+    "detect": ["go.mod"],
+    "plugins": ["golang", "postgres", "docker"],
+    "rows": {
+      "Language":                  { "tech": "Go", "version": "1.24" },
+      "Framework":                 { "tech": "net/http + chi router", "version": "—", "plugin": "golang" },
+      "Runtime":                   { "tech": "Go (static binary)", "version": "—" },
+      "Database":                  { "tech": "PostgreSQL", "version": "17", "plugin": "postgres" },
+      "Cache":                     { "tech": "Redis", "version": "7" },
+      "Messaging":                 { "tech": "— (NATS/Kafka if needed)", "version": "—" },
+      "Build tool":                { "tech": "go build", "version": "—" },
+      "Package manager":           { "tech": "Go modules", "version": "—" },
+      "Test framework":            { "tech": "go test + testify", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "Docker", "version": "—", "plugin": "docker" },
+      "Hosting / cloud":           { "tech": "Fly.io / Kubernetes", "version": "—" }
+    },
+    "commands": {
+      "install": "go mod download",
+      "run": "go run ./cmd/...",
+      "test": "go test ./...",
+      "lint": "golangci-lint run && gofmt -l .",
+      "build": "go build ./...",
+      "migrate": "migrate -path ./migrations -database \"$DATABASE_URL\" up"
+    },
+    "env": {
+      "os": "macOS / Linux / Windows",
+      "services": "PostgreSQL + Redis (via docker compose)",
+      "envsource": ".env.example → .env"
+    },
+    "dependencies": [
+      { "package": "go-chi/chi", "purpose": "HTTP routing/middleware", "why": "stdlib-compatible, lightweight" },
+      { "package": "jackc/pgx", "purpose": "PostgreSQL driver", "why": "Fast, native protocol, pooling" },
+      { "package": "sqlc", "purpose": "SQL → type-safe Go", "why": "No ORM magic, compile-checked queries" },
+      { "package": "rs/zerolog", "purpose": "Structured logging", "why": "Zero-alloc, JSON-first" },
+      { "package": "stretchr/testify", "purpose": "Test assertions/mocks", "why": "Readable assertions" }
+    ]
+  },
+
+  "laravel": {
+    "label": "Laravel (PHP) — full-stack web / API",
+    "detect": ["composer.json", "artisan"],
+    "plugins": ["laravel", "postgres", "docker"],
+    "rows": {
+      "Language":                  { "tech": "PHP", "version": "8.4" },
+      "Framework":                 { "tech": "Laravel", "version": "12", "plugin": "laravel" },
+      "Runtime":                   { "tech": "PHP-FPM / Octane", "version": "—" },
+      "Database":                  { "tech": "PostgreSQL", "version": "17", "plugin": "postgres" },
+      "Cache":                     { "tech": "Redis", "version": "7" },
+      "Messaging":                 { "tech": "Redis queues / Horizon", "version": "—" },
+      "Build tool":                { "tech": "Vite (assets)", "version": "—" },
+      "Package manager":           { "tech": "Composer + npm", "version": "—" },
+      "Test framework":            { "tech": "Pest (PHPUnit)", "version": "—" },
+      "CI/CD":                     { "tech": "GitHub Actions", "version": "—" },
+      "Container / orchestration": { "tech": "Docker (Sail)", "version": "—", "plugin": "docker" },
+      "Hosting / cloud":           { "tech": "Laravel Forge / Vapor", "version": "—" }
+    },
+    "commands": {
+      "install": "composer install && npm install",
+      "run": "php artisan serve",
+      "test": "php artisan test",
+      "lint": "./vendor/bin/pint",
+      "build": "npm run build",
+      "migrate": "php artisan migrate"
+    },
+    "env": {
+      "os": "macOS / Linux / Windows (Sail/WSL)",
+      "services": "PostgreSQL + Redis (via Sail/docker compose)",
+      "envsource": ".env.example → .env (php artisan key:generate)"
+    },
+    "dependencies": [
+      { "package": "laravel/sanctum", "purpose": "API/SPA auth", "why": "Token + cookie auth, first-party" },
+      { "package": "laravel/horizon", "purpose": "Queue dashboard", "why": "Redis queue monitoring" },
+      { "package": "spatie/laravel-permission", "purpose": "Roles & permissions", "why": "Battle-tested RBAC" },
+      { "package": "pestphp/pest", "purpose": "Testing", "why": "Expressive, fast test syntax" }
+    ]
+  }
+}

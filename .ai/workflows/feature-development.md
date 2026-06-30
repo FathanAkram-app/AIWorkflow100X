@@ -19,6 +19,8 @@ Take a feature from request to shipped, tested, documented code — language-agn
    (module, sequence, data) per `.ai/graphify/`. → `agents/architect`
 3. **Design.** Components, interfaces, data flow, 2+ options + recommendation.
    Record ADR if significant. → `agents/architect`
+   - **If the feature has UI:** run `workflows/ui-ux-design.md` (invoke the
+     `ui-ux-pro-max` skill) for style, tokens, layout, states, and motion. → `agents/designer`
 4. **Plan.** Break into atomic, verifiable steps; start with a thin end-to-end
    slice (walking skeleton). → `agents/planner`
 5. **Implement** each step: smallest correct change, matching conventions, with

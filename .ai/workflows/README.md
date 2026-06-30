@@ -8,6 +8,7 @@
 | If the task is… | Use |
 |------------------|-----|
 | Build something new | [feature-development](./feature-development.md) |
+| Design/review a UI (look, feel, motion, UX) | [ui-ux-design](./ui-ux-design.md) |
 | Fix a defect | [bug-fixing](./bug-fixing.md) |
 | Improve code without changing behavior | [refactoring](./refactoring.md) |
 | Write/update docs | [documentation](./documentation.md) |

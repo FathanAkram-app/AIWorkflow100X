@@ -1,6 +1,10 @@
 # Rules: Frontend (Universal)
 
 > Language/framework-agnostic UI rules. React/Flutter/etc. specifics → plugins.
+>
+> **For any visual/interaction work, invoke the `ui-ux-pro-max` skill** (see
+> `agents/designer` and `workflows/ui-ux-design.md`). These rules are the floor;
+> the skill provides the style, token, layout, and UX-guideline decisions.
 
 ## Structure
 - [ ] Separate presentation from logic/state; keep components focused.
