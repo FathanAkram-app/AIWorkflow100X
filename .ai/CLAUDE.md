@@ -1,4 +1,4 @@
-# .ai/CLAUDE.md — The AI Operating System
+# .ai/CLAUDE.md — AIWorkflow100X
 
 This is the **single source of truth** for how Claude Code should operate in any
 project that contains this `.ai/` folder. Read this file completely before acting.

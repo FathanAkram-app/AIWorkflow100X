@@ -1,6 +1,6 @@
 # CLAUDE.md — Repository Entry Point
 
-> This is a thin pointer. The full AI Operating System lives in [`.ai/`](./.ai/).
+> This is a thin pointer. The full AIWorkflow100X lives in [`.ai/`](./.ai/).
 
 **Claude: before doing anything in this repository (or any repository this `.ai/`
 folder has been copied into), read [`.ai/CLAUDE.md`](./.ai/CLAUDE.md) first.**
@@ -19,9 +19,9 @@ this personal AI workflow operates. Everything else flows from it.
 
 ## What this repository is
 
-A **portable, language-agnostic AI engineering workflow** — a personal "AI
-Operating System" meant to be copied into any software project so Claude Code
-immediately knows how I work.
+A **portable, language-agnostic AI engineering workflow** — a personal workflow
+meant to be copied into any software project so Claude Code immediately knows how
+I work.
 
 The **workflow never changes**. Only `.ai/context/` (project facts) and
 `.ai/plugins/` (technology specifics) change per project.

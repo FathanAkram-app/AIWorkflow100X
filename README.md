@@ -1,4 +1,4 @@
-# AI OS — An Open-Source AI Operating System for Claude Code
+# AIWorkflow100X — An Open-Source AI Engineering Workflow for Claude Code
 
 > A portable, language-agnostic AI engineering workflow for Claude Code. Copy the
 > [`.ai/`](./.ai/) folder into any project and Claude immediately understands a
@@ -9,7 +9,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
 ## What this is
-A reusable, open-source "AI OS" that gives Claude Code a **consistent engineering
+A reusable, open-source AI workflow that gives Claude Code a **consistent engineering
 process** on any project — Flutter, React, Next.js, Laravel, NestJS, Go, Rust,
 Python, Java, Kotlin, Swift, desktop, APIs, microservices, monoliths.
 
